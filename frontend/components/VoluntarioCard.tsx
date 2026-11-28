@@ -56,12 +56,12 @@ export default function VoluntarioCard({
           {nome_perfil}
         </h3>
 
-        <p className="mt-2 [overflow-wrap:anywhere] text-sm leading-6 text-gray-600">
-          {curso_perfil}
+        <p className="mt-2 [overflow-wrap:anywhere] text-sm font-semibold text-site-azul">
+          {cargo_perfil}
         </p>
 
-        <p className="mt-3 [overflow-wrap:anywhere] text-sm font-semibold text-site-azul">
-          {cargo_perfil}
+        <p className="mt-1 [overflow-wrap:anywhere] text-sm leading-6 text-gray-600">
+          {curso_perfil}
         </p>
 
         <div className="mt-auto pt-6">
