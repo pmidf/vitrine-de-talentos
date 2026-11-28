@@ -1,5 +1,7 @@
 # Login administrativo — SCRUM-111
 
+> **Registro da SCRUM-111.** Descreve como o login foi implementado e testado naquela época. Para operar o admin hoje (rotas, criar administrador, retirar voluntário), veja a seção "Operação" do [README](../README.md#operação-depois-da-publicação).
+
 - Entrada direta: `/login`. A vitrine pública não oferece link para essa rota.
 - Sucesso: `/admin/pendentes`. A rota está protegida, mas a lista será implementada na SCRUM-118.
 - O servidor valida a sessão no Supabase Auth e exige `tb_admin.status_admin = true` para o mesmo `id_admin` do usuário autenticado.

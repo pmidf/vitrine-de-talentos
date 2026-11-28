@@ -138,15 +138,50 @@ Após validar todas as novas alterações de schema (migrations) e triggers loca
    ```
 *Nota: Somente envie alterações quando o ambiente já tiver sido testado e documentado, assim como relatado para os demais desenvolvedores.*
 
-## Estrutura de Arquivos da Infraestrutura
+## Operação (depois da publicação)
+
+### Rotas
+
+| Rota | Quem usa | O que faz |
+|---|---|---|
+| `/voluntarios` | Visitante | Galeria pública, só com perfis aprovados |
+| `/cadastro` | Voluntário | Envia o próprio perfil, que entra como pendente |
+| `/login` | Administrador | Entrada da área admin (não há link na galeria) |
+| `/admin/pendentes` | Administrador | Aba "Pendentes" (aprovar ou rejeitar) e aba "Todos os voluntários" (suspender, remover ou reativar) |
+
+### Criar um administrador
+
+1. No painel do Supabase: **Authentication → Users → Add user**, com e-mail e senha.
+2. A conta vira administrador automaticamente (trigger `on_auth_user_created_admin` grava em `tb_admin`).
+
+### Desativar um administrador
+
+No painel do Supabase: **Table Editor → `tb_admin`**, mude `status_admin` para `false`. O acesso ao admin é negado no próximo carregamento.
+
+### Retirar um voluntário que saiu do Student Club
+
+Em `/admin/pendentes`, aba **Todos os voluntários**:
+- **Suspender**: o perfil sai da galeria até ser reativado.
+- **Remover**: o perfil sai da galeria de forma definitiva.
+
+> ⚠️ **Segurança:** mantenha **desligado** o cadastro público do Supabase Auth (**Authentication → Sign In / Providers → "Allow new users to sign up"**). Como toda conta nova vira administrador, o cadastro público ligado deixaria qualquer pessoa entrar no admin. O cadastro de voluntários não depende dessa opção.
+
+## Estrutura de Arquivos
 
 ```text
 vitrine-de-talentos/
-├── .env.example              # Exemplo de configuração de variáveis de ambiente
-├── .env.local                # Variáveis locais (git-ignored)
+├── .env.example              # Modelo das variáveis (copiar para frontend/.env.local)
+├── .github/                  # Template de PR, CODEOWNERS e validador de commits
+├── docs/                     # Contribuição, variáveis, login admin e evidências de testes
+├── frontend/                 # Aplicação Next.js (galeria, cadastro e admin)
+│   ├── .env.local            # Variáveis locais (git-ignored)
+│   ├── app/                  # Páginas: voluntarios, cadastro, login e admin
+│   ├── components/           # Componentes de tela
+│   └── lib/                  # Acesso ao Supabase, autenticação e validações
 ├── supabase/
-│   ├── config.toml           # Configurações do ecossistema Supabase
+│   ├── config.toml           # Configurações do Supabase local
 │   ├── seed.sql              # Dados fictícios para testes locais
-│   └── migrations/           # Scripts DDL (tabelas, enums e triggers)
+│   ├── migrations/           # Tabelas, funções, triggers, RLS e bucket de fotos
+│   └── tests/                # Testes do banco (pgTAP)
 └── README.md
 ```

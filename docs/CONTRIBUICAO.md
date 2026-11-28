@@ -56,7 +56,7 @@ Commits fora do padrão são bloqueados pelo validador.
 
 - **Nunca** commite valores reais de variáveis de ambiente.
 - O `.env` está no `.gitignore`. Use apenas o `.env.example` no repositório.
-- A `SUPABASE_SERVICE_ROLE_KEY` é secreta e **nunca** vai para o front-end.
+- A `SUPABASE_serviceRoleKey` é secreta e **nunca** vai para o front-end.
 
 ## Revisores automáticos (CODEOWNERS)
 
