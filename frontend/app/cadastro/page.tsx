@@ -11,7 +11,7 @@ const campos = [
   { id: "nome_perfil", rotulo: "Nome completo", limite: 150, autoComplete: "name" },
   { id: "curso_perfil", rotulo: "Curso", limite: 100 },
   { id: "cargo_perfil", rotulo: "Cargo no Student Club", limite: 100 },
-  { id: "linkedin_perfil", rotulo: "LinkedIn (opcional)", limite: 255, opcional: true },
+  { id: "linkedin_perfil", rotulo: "LinkedIn", limite: 255, opcional: true },
 ];
 
 const estiloCampo = "w-full min-w-0 rounded-lg border border-gray-400 bg-white px-3 py-2 aria-invalid:border-site-laranja";
@@ -32,6 +32,7 @@ export default function PaginaCadastro() {
   const [enviado, setEnviado] = useState(false);
   const [preview, setPreview] = useState("");
   const [temFoto, setTemFoto] = useState(false);
+  const [nomeFoto, setNomeFoto] = useState("");
   const formularioRef = useRef<HTMLFormElement>(null);
   const retornoRef = useRef<HTMLHeadingElement>(null);
   const emEnvio = useRef(false);
@@ -107,6 +108,7 @@ export default function PaginaCadastro() {
       campo.focus();
     }
     setTemFoto(false);
+    setNomeFoto("");
     setPreview("");
     setErros((anteriores) => {
       const restantes = { ...anteriores };
@@ -172,21 +174,38 @@ export default function PaginaCadastro() {
 
               <div>
                 <label htmlFor="foto_perfil" className="mb-1 block font-semibold">
-                  Foto de perfil (opcional)
+                  Foto de perfil
                 </label>
                 <input
                   id="foto_perfil"
                   name="foto_perfil"
                   type="file"
                   accept={TIPOS_ACEITOS.join(",")}
-                  className={estiloCampo}
+                  className="peer sr-only"
                   {...acessibilidade("foto_perfil", "foto-ajuda")}
                   onChange={(evento) => {
                     const arquivo = evento.currentTarget.files?.[0];
                     setTemFoto(Boolean(arquivo));
+                    setNomeFoto(arquivo?.name ?? "");
                     setPreview(arquivo?.type.startsWith("image/") ? URL.createObjectURL(arquivo) : "");
                   }}
                 />
+                   <div
+                  aria-hidden="true"
+                  className="flex min-w-0 items-center gap-3 rounded-lg border border-gray-400 bg-white px-3 py-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pmi-roxo peer-aria-invalid:border-site-laranja"
+                >
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => formularioRef.current?.querySelector<HTMLInputElement>("#foto_perfil")?.click()}
+                    className="shrink-0 rounded-md bg-site-roxo px-3 py-1.5 text-sm font-semibold text-white hover:bg-pmi-roxo"
+                  >
+                    Escolher foto
+                  </button>
+                  <span className="truncate text-sm text-gray-700">
+                    {nomeFoto || "Nenhuma foto escolhida"}
+                  </span>
+                </div>
                 <p id="foto-ajuda" className="mt-1 text-sm text-gray-700">
                   Escolha uma foto em JPEG, PNG ou WebP, de até 5 MB. O centro da foto será recortado em quadrado.
                 </p>
@@ -214,10 +233,21 @@ export default function PaginaCadastro() {
                       type="checkbox"
                       required
                       className="mt-1.5 size-4 shrink-0 accent-pmi-roxo"
-                      {...acessibilidade("aceite_lgpd")}
+                      {...acessibilidade("aceite_lgpd", "aviso-privacidade")}
                     />
-                    <span>Aceito o tratamento dos meus dados pessoais para análise e publicação do meu perfil na Vitrine de Talentos (obrigatório).</span>
+                    <span>Aceito o tratamento dos meus dados pessoais para análise e publicação do meu perfil na Vitrine de Talentos.</span>
                   </label>
+                    <p id="aviso-privacidade" className="ml-7 mt-1 text-sm text-gray-700">
+                    Saiba como seus dados são tratados no{" "}
+                    <a
+                      href="https://pmidf.org/aviso-de-privacidade/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-pmi-roxo underline hover:text-site-roxo"
+                    >
+                      Aviso de privacidade do PMI-DF
+                    </a>{" "}
+                    </p>
                   <ErroCampo campo="aceite_lgpd" erros={erros} />
                 </div>
                 <div>
@@ -230,7 +260,7 @@ export default function PaginaCadastro() {
                       className="mt-1.5 size-4 shrink-0 accent-pmi-roxo"
                       {...acessibilidade("aceite_imagem")}
                     />
-                    <span>Autorizo a publicação da minha foto na Vitrine de Talentos (obrigatório se enviar foto).</span>
+                    <span>Autorizo a publicação da minha foto na Vitrine de Talentos.</span>
                   </label>
                   <ErroCampo campo="aceite_imagem" erros={erros} />
                 </div>

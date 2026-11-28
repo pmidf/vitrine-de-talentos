@@ -37,6 +37,8 @@ describe("Página de cadastro", () => {
 
     await teclado.keyboard(" ");
     await teclado.tab();
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: /aviso de privacidade/i }));
+    await teclado.tab();
     expect(document.activeElement).toBe(screen.getByRole("checkbox", { name: /autorizo a publicação/i }));
     await teclado.tab();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Enviar perfil" }));
